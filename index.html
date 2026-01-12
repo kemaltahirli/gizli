@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <meta name="robots" content="noindex">
+    <title>Gölge Sohbet v4</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="site-yukleniyor">
+    <div id="arka-plan-foto"></div>
+
+    <div id="bildirim-kutusu">
+        <div class="bildirim-icerik">
+            <p id="bildirim-metni"></p>
+            <div class="bildirim-ara"></div> 
+            <button onclick="bildirimKapat()" class="ana-btn tamam-btn">TAMAM</button>
+        </div>
+    </div>
+
+    <div id="giris-ekrani">
+        <h2>GİZLİ SOHBET</h2>
+        <div class="form-mesafe">
+            <input type="text" id="kullanici-adi" placeholder="Kullanıcı Adı">
+            <input type="password" id="sifre-kutusu" placeholder="Şifre">
+        </div>
+        <div class="button-group"> 
+            <button onclick="girisYap()" class="ana-btn">Odaya Gir</button>
+            <button onclick="kayitOl()" class="ana-btn btn-kayit">Kayıt Ol</button>
+        </div>
+    </div>
+
+    <div id="mesaj-ekrani">
+        <div class="chat-header">
+            <div class="header-left">
+                <span class="online-dot"></span>
+                <span id="aktif-sayisi">Yükleniyor...</span>
+            </div>
+            <div class="header-right">
+                <small id="user-display" style="margin-right:10px;"></small>
+                <button onclick="cikisYap()" class="cikis-btn">Odadan Çık</button>
+            </div>
+        </div>
+        
+        <div id="mesajlar"></div>
+        
+        <div id="yaziyor-alani"></div>
+
+        <div class="input-alani">
+            <input type="file" id="dosya-secici" style="display: none;" onchange="dosyaGonder(this)">
+            <button onclick="document.getElementById('dosya-secici').click()" class="gonder-btn" style="background: #3a7bd5; padding: 12px 15px;">📎</button>
+            
+            <input type="text" id="mesaj-metni" placeholder="Mesaj yazın..." oninput="yaziyorBilgisiGonder()">
+            <button onclick="mesajGonder()" class="gonder-btn">Gönder</button>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script src="script.js"></script>
+<div id="foto-modal" onclick="this.style.display='none'"><img id="modal-resim"></div>
+</body>
+</html>
